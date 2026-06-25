@@ -11,7 +11,7 @@ import {
   TriangleAlert,
   XCircle
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import { api } from "./api.js";
 
 const tokenKey = "vencprod_token";
