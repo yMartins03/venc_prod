@@ -37,6 +37,31 @@ O backend cria a tabela `products` automaticamente ao iniciar. O SQL tambem fica
 
 ## Deploy na Vercel
 
+### Opcao 1: um projeto com Services
+
+Essa opcao usa o `vercel.json` da raiz e publica frontend e backend no mesmo dominio.
+
+Na tela de importacao:
+
+- Application Preset: `Services`
+- Root directory: raiz do repositorio
+- Services:
+  - `frontend`: route prefix `/`
+  - `backend`: route prefix `/api`
+
+Variaveis de ambiente do projeto:
+
+- `DATABASE_URL`: connection string do Neon. Em serverless, prefira a URL com o host `pooler`.
+- `DATABASE_SSL`: `true`
+- `JWT_SECRET`: um segredo forte para assinar o login
+- `ADMIN_USER`: usuario do sistema
+- `ADMIN_PASSWORD`: senha do sistema
+- `ALERT_THRESHOLD_DAYS`: `30`
+
+Nesse modo, o frontend usa `/api` automaticamente em producao, entao `VITE_API_URL` nao e obrigatoria.
+
+### Opcao 2: dois projetos separados
+
 Recomendado criar dois projetos Vercel no mesmo repositorio:
 
 1. Backend
