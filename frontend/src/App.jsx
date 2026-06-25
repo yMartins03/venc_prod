@@ -331,6 +331,15 @@ function Dashboard({ user, token, onLogout }) {
     [products]
   );
 
+  function handleAuthError(err) {
+    if (err.status === 401) {
+      onLogout();
+      return true;
+    }
+
+    return false;
+  }
+
   async function loadProducts() {
     setError("");
     setIsLoading(true);
@@ -339,7 +348,9 @@ function Dashboard({ user, token, onLogout }) {
       const result = await api.listProducts(token, thresholdDays);
       setProducts(result.products);
     } catch (err) {
-      setError(err.message);
+      if (!handleAuthError(err)) {
+        setError(err.message);
+      }
     } finally {
       setIsLoading(false);
     }
@@ -393,7 +404,9 @@ function Dashboard({ user, token, onLogout }) {
       setEditingProduct(null);
       await loadProducts();
     } catch (err) {
-      setError(err.message);
+      if (!handleAuthError(err)) {
+        setError(err.message);
+      }
     } finally {
       setIsSaving(false);
     }
@@ -412,7 +425,9 @@ function Dashboard({ user, token, onLogout }) {
       await api.deleteProduct(token, product.id);
       await loadProducts();
     } catch (err) {
-      setError(err.message);
+      if (!handleAuthError(err)) {
+        setError(err.message);
+      }
     }
   }
 

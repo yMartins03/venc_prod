@@ -41,13 +41,30 @@ Recomendado criar dois projetos Vercel no mesmo repositorio:
 
 1. Backend
    - Root directory: `backend`
-   - Environment variables: `DATABASE_URL`, `JWT_SECRET`, `ADMIN_USER`, `ADMIN_PASSWORD`, `CORS_ORIGIN`
+   - Environment variables:
+     - `DATABASE_URL`: connection string do Neon. Em serverless, prefira a URL com o host `pooler`.
+     - `DATABASE_SSL`: `true`
+     - `JWT_SECRET`: um segredo forte para assinar o login
+     - `ADMIN_USER`: usuario do sistema
+     - `ADMIN_PASSWORD`: senha do sistema
+     - `CORS_ORIGIN`: URL do frontend na Vercel
    - `CORS_ORIGIN` deve ser a URL do frontend na Vercel.
 
 2. Frontend
    - Root directory: `frontend`
-   - Environment variable: `VITE_API_URL`
+   - Environment variables:
+     - `VITE_API_URL`: URL do backend na Vercel terminando com `/api`
+     - `VITE_ALERT_THRESHOLD_DAYS`: quantidade de dias para alerta, por exemplo `30`
    - `VITE_API_URL` deve apontar para `https://sua-api.vercel.app/api`
+
+Fluxo recomendado:
+
+1. Suba primeiro o projeto do backend.
+2. Copie a URL gerada pelo backend e configure `VITE_API_URL` no frontend.
+3. Suba o frontend.
+4. Volte no backend e configure `CORS_ORIGIN` com a URL final do frontend.
+
+Nao versione `.env` com dados reais. Configure os segredos diretamente nas variaveis de ambiente da Vercel.
 
 ## Git
 

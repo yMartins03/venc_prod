@@ -19,7 +19,9 @@ async function request(path, options = {}) {
   const payload = await response.json().catch(() => ({}));
 
   if (!response.ok) {
-    throw new Error(payload.message ?? "Erro ao comunicar com o servidor");
+    const error = new Error(payload.message ?? "Erro ao comunicar com o servidor");
+    error.status = response.status;
+    throw error;
   }
 
   return payload;

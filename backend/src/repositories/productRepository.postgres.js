@@ -1,10 +1,19 @@
 import { randomUUID } from "node:crypto";
-import { readFile } from "node:fs/promises";
-import { fileURLToPath } from "node:url";
 import pg from "pg";
 import { env } from "../config/env.js";
 
-const migrationFile = fileURLToPath(new URL("../../migrations/001_create_products.sql", import.meta.url));
+const createProductsTableSql = `
+  CREATE TABLE IF NOT EXISTS products (
+    id UUID PRIMARY KEY,
+    name TEXT NOT NULL,
+    expiration_date DATE NOT NULL,
+    created_at TIMESTAMPTZ NOT NULL DEFAULT NOW(),
+    updated_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
+  );
+
+  CREATE INDEX IF NOT EXISTS idx_products_expiration_date
+    ON products (expiration_date);
+`;
 
 function toProduct(row) {
   return {
@@ -30,8 +39,7 @@ export class PostgresProductRepository {
   }
 
   async init() {
-    const migration = await readFile(migrationFile, "utf8");
-    await this.pool.query(migration);
+    await this.pool.query(createProductsTableSql);
   }
 
   async list() {
