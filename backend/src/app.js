@@ -17,15 +17,19 @@ export async function createServerApp() {
   );
   app.use(express.json());
 
-  app.get("/api/health", (_req, res) => {
+  function healthHandler(_req, res) {
     res.json({
       ok: true,
       storage: productRepository.storageName,
       alertThresholdDays: env.alertThresholdDays
     });
-  });
+  }
 
+  app.get("/health", healthHandler);
+  app.get("/api/health", healthHandler);
+  app.use("/auth", createAuthRouter());
   app.use("/api/auth", createAuthRouter());
+  app.use("/products", createProductRouter(productRepository));
   app.use("/api/products", createProductRouter(productRepository));
 
   app.use((req, res) => {
